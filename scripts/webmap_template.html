@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where should NYC add Citi Bike stations?</title>
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.css">
+<script src="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.js"></script>
+<style>
+  :root { --ink:#222; --muted:#666; --purple:#3f007d; --brown:#993404; --blue:#9ecae1; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; height:100%; font-family:"Segoe UI", system-ui, -apple-system, sans-serif; color:var(--ink); }
+  #map { position:absolute; inset:0 0 0 380px; }
+  #panel { position:absolute; top:0; left:0; bottom:0; width:380px; overflow-y:auto; padding:20px 22px; background:#fff; border-right:1px solid #ddd; }
+  h1 { font-size:21px; line-height:1.25; margin:0 0 8px; }
+  .sub { color:var(--muted); font-size:13px; line-height:1.45; margin:0 0 16px; }
+  .kpis { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-bottom:18px; }
+  .kpi b { display:block; font-size:19px; color:var(--purple); }
+  .kpi.gap b { color:var(--brown); }
+  .kpi span { font-size:11px; color:var(--muted); line-height:1.3; display:block; }
+  h2 { font-size:13px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:18px 0 8px; }
+  .legend div, .toggles label { display:flex; align-items:center; gap:8px; font-size:13px; margin:4px 0; }
+  .sw { width:16px; height:12px; flex:none; border-radius:2px; }
+  .dot { width:12px; height:12px; border-radius:50%; flex:none; }
+  ol { padding-left:0; list-style:none; margin:0; }
+  ol li { display:flex; gap:10px; align-items:baseline; padding:6px 4px; border-bottom:1px solid #eee; font-size:13px; cursor:pointer; }
+  ol li:hover { background:#f5f0fa; }
+  ol li .r { flex:none; width:22px; height:22px; border-radius:50%; background:var(--purple); color:#fff; font-weight:700; font-size:11px; display:flex; align-items:center; justify-content:center; }
+  ol li .n { flex:1; }
+  ol li .p { color:var(--muted); font-variant-numeric:tabular-nums; }
+  .foot { font-size:11px; color:#888; line-height:1.45; margin-top:18px; }
+  .maplibregl-popup-content { font-family:"Segoe UI", system-ui, sans-serif; font-size:13px; line-height:1.4; padding:10px 12px; }
+  .maplibregl-popup-content h3 { margin:0 0 4px; font-size:14px; }
+  @media (max-width:760px) {
+    #panel { position:absolute; top:auto; bottom:0; width:100%; height:45%; border-right:0; border-top:1px solid #ddd; }
+    #map { inset:0 0 45% 0; }
+  }
+</style>
+</head>
+<body>
+<div id="panel">
+  <h1>20 new stations could bring Citi Bike to 175,000 more New Yorkers</h1>
+  <p class="sub">Which dense NYC neighborhoods have no Citi Bike station within 300 m, and where would new stations help most?
+    Sites are ranked by uncovered residents within 300 m (60%) and distance to the subway (40%).</p>
+  <div class="kpis">
+    <div class="kpi"><b>3.82 M</b><span>residents (43%) more than 300 m from a station</span></div>
+    <div class="kpi gap"><b>2.56 M</b><span>of them in blocks denser than the city average</span></div>
+    <div class="kpi"><b>+174,779</b><span>residents within 300 m of the 20 proposed stations</span></div>
+  </div>
+
+  <h2>Legend and layers</h2>
+  <div class="toggles legend">
+    <label><input type="checkbox" data-layers="sites,sites-label,reach" checked><span class="dot" style="background:var(--purple)"></span>Proposed new station (rank) and its 300 m reach</label>
+    <label><input type="checkbox" data-layers="gaps" checked><span class="sw" style="background:linear-gradient(90deg,#fed98e,#fe9929,#d95f0e,#993404)"></span>Dense blocks without a station (11,300 → 30,000+ residents/km²)</label>
+    <label><input type="checkbox" data-layers="coverage" checked><span class="sw" style="background:var(--blue)"></span>Within 300 m of an existing station</label>
+    <label><input type="checkbox" data-layers="stations"><span class="dot" style="background:#2171b5;width:8px;height:8px"></span>Existing Citi Bike station (2,411)</label>
+    <label><input type="checkbox" data-layers="subway" checked><span class="dot" style="background:#333;width:7px;height:7px"></span>Subway / Staten Island Railway station</label>
+  </div>
+
+  <h2>Proposed sites (click to zoom)</h2>
+  <ol id="list"></ol>
+
+  <p class="foot">
+    Data: Citi Bike trip data Sep 2026 and GBFS station feed (Lyft, Citi Bike Data License); U.S. Census Bureau 2020 Census blocks;
+    NYC Department of City Planning borough and NTA boundaries (NYC Open Data); MTA Subway Stations (data.ny.gov).
+    Basemap © <a href="https://openfreemap.org">OpenFreeMap</a> © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.<br>
+    Method: 300 m straight-line buffers; population by areal weighting of 2020 blocks; greedy maximal-coverage selection on a 250 m hexagon grid.
+    Analysis by Djordje, December 2026, with QGIS 3.44.
+  </p>
+</div>
+<div id="map"></div>
+
+<script>
+const DATA = __DATA__;
+
+const fmt = n => Number(n).toLocaleString("en-US");
+const map = new maplibregl.Map({
+  container: "map",
+  style: "https://tiles.openfreemap.org/styles/positron",
+  bounds: [[-74.26, 40.49], [-73.70, 40.92]],
+  fitBoundsOptions: { padding: 20 },
+  attributionControl: { compact: true }
+});
+map.addControl(new maplibregl.NavigationControl(), "top-right");
+map.addControl(new maplibregl.ScaleControl({ unit: "metric" }), "bottom-right");
+
+map.on("load", () => {
+  for (const [k, v] of Object.entries(DATA)) map.addSource(k, { type: "geojson", data: v });
+
+  map.addLayer({ id: "coverage", type: "fill", source: "coverage", paint: { "fill-color": "#9ecae1", "fill-opacity": 0.55 } });
+  map.addLayer({ id: "gaps", type: "fill", source: "gaps", paint: {
+    "fill-color": ["step", ["get", "density_km2"], "#fed98e", 15000, "#fe9929", 20000, "#d95f0e", 30000, "#993404"],
+    "fill-opacity": 0.85 } });
+  map.addLayer({ id: "boroughs", type: "line", source: "boroughs", paint: { "line-color": "#888", "line-width": 1 } });
+  map.addLayer({ id: "stations", type: "circle", source: "stations", layout: { visibility: "none" }, paint: {
+    "circle-color": "#2171b5", "circle-stroke-color": "#fff", "circle-stroke-width": 0.5,
+    "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 1.5, 15, 5] } });
+  map.addLayer({ id: "subway", type: "circle", source: "subway", paint: {
+    "circle-color": "#333", "circle-stroke-color": "#fff", "circle-stroke-width": 0.6,
+    "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 1.8, 15, 5] } });
+  map.addLayer({ id: "reach", type: "line", source: "reach", paint: { "line-color": "#3f007d", "line-width": 1.5, "line-dasharray": [2, 2] } });
+  map.addLayer({ id: "sites", type: "circle", source: "sites", paint: {
+    "circle-color": "#3f007d", "circle-stroke-color": "#fff", "circle-stroke-width": 1.5,
+    "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 8, 15, 13] } });
+  map.addLayer({ id: "sites-label", type: "symbol", source: "sites", layout: {
+    "text-field": ["to-string", ["get", "rank"]], "text-size": 11, "text-font": ["Noto Sans Bold"], "text-allow-overlap": true },
+    paint: { "text-color": "#fff" } });
+
+  const popup = (layer, html) => {
+    map.on("click", layer, e => new maplibregl.Popup({ maxWidth: "280px" }).setLngLat(e.lngLat).setHTML(html(e.features[0].properties)).addTo(map));
+    map.on("mouseenter", layer, () => map.getCanvas().style.cursor = "pointer");
+    map.on("mouseleave", layer, () => map.getCanvas().style.cursor = "");
+  };
+  popup("sites", p => `<h3>#${p.rank} ${p.neighborhood}</h3>${p.boroname}<br>
+    <b>${fmt(p.new_pop_300m)}</b> new residents within 300 m<br>
+    Nearest subway: ${p.nearest_subway} (${fmt(p.subway_dist_m)} m)<br>Score: ${p.score}`);
+  popup("gaps", p => `<h3>Block without a station</h3>${p.boroname}<br>
+    Density: <b>${fmt(p.density_km2)}</b> residents/km²<br>Residents outside 300 m: ${fmt(p.gap_pop)}`);
+  popup("stations", p => `<h3>${p.name}</h3>${p.boroname} · ${p.capacity} docks<br>${fmt(p.trips_sep2026)} trips in Sep 2026`);
+  popup("subway", p => `<h3>${p.name}</h3>Lines: ${p.routes}`);
+
+  document.querySelectorAll("[data-layers]").forEach(cb => cb.addEventListener("change", () =>
+    cb.dataset.layers.split(",").forEach(id => map.setLayoutProperty(id, "visibility", cb.checked ? "visible" : "none"))));
+});
+
+const list = document.getElementById("list");
+DATA.sites.features.slice().sort((a, b) => a.properties.rank - b.properties.rank).forEach(f => {
+  const p = f.properties, li = document.createElement("li");
+  li.innerHTML = `<span class="r">${p.rank}</span><span class="n">${p.neighborhood}<br><small style="color:#888">${p.boroname} · near ${p.nearest_subway}</small></span><span class="p">+${fmt(p.new_pop_300m)}</span>`;
+  li.onclick = () => map.flyTo({ center: f.geometry.coordinates, zoom: 15 });
+  list.appendChild(li);
+});
+</script>
+</body>
+</html>

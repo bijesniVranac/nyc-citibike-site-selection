@@ -1,0 +1,21 @@
+rank,hex_id,x,y,boroname,neighborhood,new_pop_300m,nearest_subway,subway_dist_m,subway_score,score,cum_new_pop
+1,14546,594607.4,4520202.0,Bronx,Soundview-Bruckner-Bronx River,13976,Elder Av,164,0.795,0.857,13976
+2,14873,596123.0,4521327.0,Bronx,Parkchester,14675,Parkchester,465,0.419,0.734,28652
+3,14735,595473.5,4523452.0,Bronx,Pelham Parkway-Van Nest,8801,Pelham Pkwy,76,0.905,0.701,37452
+4,4485,587895.7,4492327.0,Brooklyn,Brighton Beach,8591,Brighton Beach,63,0.921,0.7,46044
+5,14731,595473.5,4524452.0,Bronx,Allerton,7801,Allerton Av,25,0.969,0.688,53844
+6,3620,585081.2,4498952.0,Brooklyn,Borough Park,8906,50 St,116,0.854,0.685,62750
+7,10162,601968.6,4507202.0,Queens,Jamaica,8993,169 St,132,0.835,0.681,71744
+8,14746,595473.5,4520702.0,Bronx,Soundview-Bruckner-Bronx River,7454,St Lawrence Av,32,0.96,0.671,79197
+9,3938,586163.7,4496077.0,Brooklyn,Bensonhurst,7999,Bay Pkwy,94,0.882,0.662,87196
+10,9014,599154.1,4512327.0,Queens,Flushing-Willets Point,14091,Flushing-Main St,567,0.291,0.66,101287
+11,3636,585081.2,4494952.0,Brooklyn,Gravesend (West),7917,Bay Pkwy,112,0.86,0.649,109204
+12,4827,588978.3,4499202.0,Brooklyn,East Flatbush-Farragut,8185,Newkirk Av-Little Haiti,134,0.833,0.649,117389
+13,9817,601102.6,4506952.0,Queens,Jamaica,6850,Parsons Blvd,35,0.956,0.647,124239
+14,3623,585081.2,4498202.0,Brooklyn,Borough Park,8742,55 St,182,0.773,0.646,132981
+15,14807,595906.5,4526952.0,Bronx,Williamsbridge-Olinville,7260,225 St,104,0.871,0.628,140241
+16,3618,585081.2,4499452.0,Brooklyn,Sunset Park (East)-Borough Park (West),6896,Fort Hamilton Pkwy,81,0.898,0.625,147137
+17,6382,595256.9,4503327.0,Brooklyn,East New York-City Line,6523,Euclid Av,66,0.918,0.619,153659
+18,4269,587246.2,4492452.0,Brooklyn,Coney Island-Sea Gate,8537,Ocean Pkwy,223,0.721,0.618,162197
+19,14875,596123.0,4520827.0,Bronx,Castle Hill-Unionport,6606,Parkchester,85,0.894,0.613,168802
+20,8099,596339.5,4505202.0,Queens,Woodhaven,5977,85 St-Forest Pkwy,43,0.947,0.609,174779

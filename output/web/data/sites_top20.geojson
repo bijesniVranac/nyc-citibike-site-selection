@@ -1,0 +1,27 @@
+{
+"type": "FeatureCollection",
+"name": "SELECT",
+"xy_coordinate_resolution": 1e-06,
+"features": [
+{"type":"Feature","properties":{"rank":1,"neighborhood":"Soundview-Bruckner-Bronx River","boroname":"Bronx","new_pop_300m":13976,"nearest_subway":"Elder Av","subway_dist_m":164,"score":0.857,"cum_new_pop":13976},"geometry":{"type":"Point","coordinates":[-73.878014,40.827393]}},
+{"type":"Feature","properties":{"rank":2,"neighborhood":"Parkchester","boroname":"Bronx","new_pop_300m":14675,"nearest_subway":"Parkchester","subway_dist_m":465,"score":0.734,"cum_new_pop":28652},"geometry":{"type":"Point","coordinates":[-73.859869,40.837349]}},
+{"type":"Feature","properties":{"rank":3,"neighborhood":"Pelham Parkway-Van Nest","boroname":"Bronx","new_pop_300m":8801,"nearest_subway":"Pelham Pkwy","subway_dist_m":76,"score":0.701,"cum_new_pop":37452},"geometry":{"type":"Point","coordinates":[-73.867246,40.856565]}},
+{"type":"Feature","properties":{"rank":4,"neighborhood":"Brighton Beach","boroname":"Brooklyn","new_pop_300m":8591,"nearest_subway":"Brighton Beach","subway_dist_m":63,"score":0.7,"cum_new_pop":46044},"geometry":{"type":"Point","coordinates":[-73.961505,40.577064]}},
+{"type":"Feature","properties":{"rank":5,"neighborhood":"Allerton","boroname":"Bronx","new_pop_300m":7801,"nearest_subway":"Allerton Av","subway_dist_m":25,"score":0.688,"cum_new_pop":53844},"geometry":{"type":"Point","coordinates":[-73.867092,40.865571]}},
+{"type":"Feature","properties":{"rank":6,"neighborhood":"Borough Park","boroname":"Brooklyn","new_pop_300m":8906,"nearest_subway":"50 St","subway_dist_m":116,"score":0.685,"cum_new_pop":62750},"geometry":{"type":"Point","coordinates":[-73.993859,40.637032]}},
+{"type":"Feature","properties":{"rank":7,"neighborhood":"Jamaica","boroname":"Queens","new_pop_300m":8993,"nearest_subway":"169 St","subway_dist_m":132,"score":0.681,"cum_new_pop":71744},"geometry":{"type":"Point","coordinates":[-73.792853,40.709425]}},
+{"type":"Feature","properties":{"rank":8,"neighborhood":"Soundview-Bruckner-Bronx River","boroname":"Bronx","new_pop_300m":7454,"nearest_subway":"St Lawrence Av","subway_dist_m":32,"score":0.671,"cum_new_pop":79197},"geometry":{"type":"Point","coordinates":[-73.867667,40.831796]}},
+{"type":"Feature","properties":{"rank":9,"neighborhood":"Bensonhurst","boroname":"Brooklyn","new_pop_300m":7999,"nearest_subway":"Bay Pkwy","subway_dist_m":94,"score":0.662,"cum_new_pop":87196},"geometry":{"type":"Point","coordinates":[-73.981453,40.611024]}},
+{"type":"Feature","properties":{"rank":10,"neighborhood":"Flushing-Willets Point","boroname":"Queens","new_pop_300m":14091,"nearest_subway":"Flushing-Main St","subway_dist_m":567,"score":0.66,"cum_new_pop":101287},"geometry":{"type":"Point","coordinates":[-73.825354,40.755929]}},
+{"type":"Feature","properties":{"rank":11,"neighborhood":"Gravesend (West)","boroname":"Brooklyn","new_pop_300m":7917,"nearest_subway":"Bay Pkwy","subway_dist_m":112,"score":0.649,"cum_new_pop":109204},"geometry":{"type":"Point","coordinates":[-73.994399,40.601002]}},
+{"type":"Feature","properties":{"rank":12,"neighborhood":"East Flatbush-Farragut","boroname":"Brooklyn","new_pop_300m":8185,"nearest_subway":"Newkirk Av-Little Haiti","subway_dist_m":134,"score":0.649,"cum_new_pop":117389},"geometry":{"type":"Point","coordinates":[-73.947745,40.638873]}},
+{"type":"Feature","properties":{"rank":13,"neighborhood":"Jamaica","boroname":"Queens","new_pop_300m":6850,"nearest_subway":"Parsons Blvd","subway_dist_m":35,"score":0.647,"cum_new_pop":124239},"geometry":{"type":"Point","coordinates":[-73.803143,40.70728]}},
+{"type":"Feature","properties":{"rank":14,"neighborhood":"Borough Park","boroname":"Brooklyn","new_pop_300m":8742,"nearest_subway":"55 St","subway_dist_m":182,"score":0.646,"cum_new_pop":132981},"geometry":{"type":"Point","coordinates":[-73.99396,40.630277]}},
+{"type":"Feature","properties":{"rank":15,"neighborhood":"Williamsbridge-Olinville","boroname":"Bronx","new_pop_300m":7260,"nearest_subway":"225 St","subway_dist_m":104,"score":0.628,"cum_new_pop":140241},"geometry":{"type":"Point","coordinates":[-73.861569,40.888037]}},
+{"type":"Feature","properties":{"rank":16,"neighborhood":"Sunset Park (East)-Borough Park (West)","boroname":"Brooklyn","new_pop_300m":6896,"nearest_subway":"Fort Hamilton Pkwy","subway_dist_m":81,"score":0.625,"cum_new_pop":147137},"geometry":{"type":"Point","coordinates":[-73.993791,40.641536]}},
+{"type":"Feature","properties":{"rank":17,"neighborhood":"East New York-City Line","boroname":"Brooklyn","new_pop_300m":6523,"nearest_subway":"Euclid Av","subway_dist_m":66,"score":0.619,"cum_new_pop":153659},"geometry":{"type":"Point","coordinates":[-73.872882,40.675327]}},
+{"type":"Feature","properties":{"rank":18,"neighborhood":"Coney Island-Sea Gate","boroname":"Brooklyn","new_pop_300m":8537,"nearest_subway":"Ocean Pkwy","subway_dist_m":223,"score":0.618,"cum_new_pop":162197},"geometry":{"type":"Point","coordinates":[-73.96916,40.578258]}},
+{"type":"Feature","properties":{"rank":19,"neighborhood":"Castle Hill-Unionport","boroname":"Bronx","new_pop_300m":6606,"nearest_subway":"Parkchester","subway_dist_m":85,"score":0.613,"cum_new_pop":168802},"geometry":{"type":"Point","coordinates":[-73.859946,40.832846]}},
+{"type":"Feature","properties":{"rank":20,"neighborhood":"Woodhaven","boroname":"Queens","new_pop_300m":5977,"nearest_subway":"85 St-Forest Pkwy","subway_dist_m":43,"score":0.609,"cum_new_pop":174779},"geometry":{"type":"Point","coordinates":[-73.859787,40.692089]}}
+]
+}

@@ -1,0 +1,6 @@
+file,url,bytes,downloaded_utc
+citibike/202609-citibike-tripdata.zip,https://s3.amazonaws.com/tripdata/202609-citibike-tripdata.zip,972151835,2026-12-05T10:26:12Z
+citibike/station_information.json,https://gbfs.lyft.com/gbfs/2.3/bkn/en/station_information.json,801647,2026-12-05T10:26:12Z
+census/tl_2020_36_tabblock20.zip,https://www2.census.gov/geo/tiger/TIGER2020/TABBLOCK20/tl_2020_36_tabblock20.zip,325849613,2026-12-05T10:26:33Z
+nyc/borough_boundaries.geojson,https://data.cityofnewyork.us/resource/gthc-hcne.geojson,3166888,2026-12-05T10:26:43Z
+mta/mta_subway_stations.csv,https://data.ny.gov/api/views/39hk-dx4f/rows.csv?accessType=DOWNLOAD,69292,2026-12-05T10:26:44Z

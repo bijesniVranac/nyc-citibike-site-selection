@@ -1,0 +1,29 @@
+# Raw downloads (~1.3 GB) are not versioned: re-create them with
+#   python scripts/01_download.py
+# Only the source list and download log are kept.
+data/raw/**
+!data/raw/
+!data/raw/IZVORI.md
+!data/raw/download_log.csv
+
+# GeoPackage / SQLite temp files
+*.gpkg-wal
+*.gpkg-shm
+*.gpkg-journal
+
+# QGIS backups and lock files
+*.qgz~
+*.qgs~
+*.qgd
+*.qgs.lock
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Partial downloads, OS files
+*.part
+Thumbs.db
+desktop.ini
+.DS_Store

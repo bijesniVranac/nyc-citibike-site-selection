@@ -1,0 +1,14 @@
+metric,value
+month,202609
+rows_raw,4982855
+duplicate_ride_id,0
+missing_start_station,2917
+missing_end_station,14576
+duration_under_60s,0
+duration_over_24h,1070
+trips_clean,4965672
+share_member_pct,81.3
+share_ebike_pct,72.6
+median_duration_min,9.5
+round_trips_same_station,100562
+stations_used,2393

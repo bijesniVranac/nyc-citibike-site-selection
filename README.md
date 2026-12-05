@@ -6,7 +6,7 @@
 
 Print version: [`output/nyc_citibike_gaps_A3.pdf`](output/nyc_citibike_gaps_A3.pdf) (A3 landscape, 300 dpi).
 
-Interactive web map: [`output/web/index.html`](output/web/index.html) (one self-contained HTML file: MapLibre GL JS with an OpenFreeMap basemap and popups).
+**Interactive web map: https://bijesnivranac.github.io/nyc-citibike-site-selection/output/web/** (source: [`output/web/index.html`](output/web/index.html), one self-contained HTML file: MapLibre GL JS with an OpenFreeMap basemap and popups).
 
 ## 1. Problem
 
